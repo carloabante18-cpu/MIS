@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Time Tracker - Sign Up</title>
+    <link rel="stylesheet" href="signup-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Background Animation -->
+        <div class="bg-animation">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+
+        <!-- Sign Up Card -->
+        <div class="signup-card">
+            <!-- Company Header -->
+            <div class="company-header">
+                <div class="university-logo">
+                    <img src="MINSU.jpg" alt="MINSU Logo" class="login-logo-image">
+                </div>
+                <div class="logo-text">
+                    <h1>MINDORO STATE UNIVERSITY</h1>
+                    <p class="campus-name">Bongabong Campus</p>
+                    <p>Information Communication Technology</p>
+                </div>
+            </div>
+            <div class="product-name">
+                <h2>Create Account</h2>
+                <p>Join our OJT Time Tracker System</p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="signup-form-container">
+                <form id="signupForm" class="signup-form">
+                    <div class="form-header">
+                        <h3>Register</h3>
+                        <p>Fill in your information to get started</p>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-user"></i> Basic Information</h4>
+                        
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <div class="input-container">
+                                <i class="fas fa-user"></i>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="fullName" 
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </div>
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employeeUsername">Employee Username *</label>
+                            <div class="input-container">
+                                <i class="fas fa-user"></i>
+                                <input 
+                                    type="text" 
+                                    id="employeeUsername" 
+                                    name="employeeUsername" 
+                                    placeholder="Enter your username (e.g., juandelacruz)"
+                                    required
+                                >
+                            </div>
+                            <span class="error-message" id="employeeUsernameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Course *</label>
+                            <div class="input-container">
+                                <i class="fas fa-graduation-cap"></i>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Course</option>
+                                    <option value="BS IT">BS IT</option>
+                                    <option value="BS CPE">BS CPE</option>
+                                    <option value="BSHM">BSHM</option>
+                                    <option value="BSCRIM">BSCRIM</option>
+                                    <option value="BSPOLSCI">BSPOLSCI</option>
+                                    <option value="BEED">BEED</option>
+                                    <option value="BSBA">BSBA</option>
+                                    <option value="BSTM">BSTM</option>
+                                </select>
+                            </div>
+                            <span class="error-message" id="departmentError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Account Security -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-shield-alt"></i> Account Security</h4>
+                        
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <div class="input-container">
+                                <i class="fas fa-lock"></i>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Create a password (min 6 characters)"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <div class="input-container">
+                                <i class="fas fa-lock"></i>
+                                <input 
+                                    type="password" 
+                                    id="confirmPassword" 
+                                    name="confirmPassword" 
+                                    placeholder="Re-enter your password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="form-section">
+                        <div class="terms-container">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" class="terms-link">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+
+                    <button type="submit" class="signup-btn" id="signupBtn">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-loader" style="display: none;">
+                            <div class="loader"></div>
+                        </div>
+                    </button>
+
+                    <div class="login-link">
+                        <p>Already have an account? <a href="login.html" class="link">Sign In</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="signup-footer">
+                <div class="footer-content">
+                    <div class="company-info">
+                        <p>&copy; 2024 Information Communication Technology</p>
+                        <p>All rights reserved</p>
+                    </div>
+                    <div class="support-info">
+                        <p>Need help? Contact IT Support</p>
+                        <p><i class="fas fa-phone"></i> +63 2 1234 5678</p>
+                        <p><i class="fas fa-envelope"></i> support@ict.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info Panel -->
+        <div class="system-info">
+            <div class="info-card">
+                <h4>Registration Benefits</h4>
+                <ul>
+                    <li><i class="fas fa-clock"></i> Track Work Hours</li>
+                    <li><i class="fas fa-chart-line"></i> View Progress</li>
+                    <li><i class="fas fa-certificate"></i> Generate Reports</li>
+                    <li><i class="fas fa-users"></i> Team Collaboration</li>
+                    <li><i class="fas fa-mobile-alt"></i> Mobile Access</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Registration Successful!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your account has been created successfully.</p>
+                <p>You can now sign in with your Employee ID and password.</p>
+                <button class="redirect-btn" id="redirectBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Go to Sign In
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="signup-script.js"></script>
+</body>
+</html>

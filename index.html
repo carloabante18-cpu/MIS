@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT Time Tracker System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="MINSU.jpg" alt="MSU Logo" class="logo-image">
+                    <h1>Time Tracker</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Intern User</span>
+                        <span class="user-id" id="userId">ID: OJT-001</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Time Display Section -->
+            <section class="time-display">
+                <div class="current-time" id="currentTime">00:00:00</div>
+                <div class="current-date" id="currentDate">Monday, January 1, 2024</div>
+                <div class="status-badge" id="statusBadge">
+                    <i class="fas fa-circle"></i>
+                    <span id="statusText">Not Clocked In</span>
+                </div>
+            </section>
+
+            <!-- Time Cards Section -->
+            <section class="time-cards">
+                <div class="time-card morning-card">
+                    <div class="card-header">
+                        <i class="fas fa-sun"></i>
+                        <h3>Morning Shift</h3>
+                    </div>
+                    <div class="time-entry">
+                        <div class="time-pair">
+                            <div class="time-item">
+                                <label>Time In</label>
+                                <div class="time-value" id="morningIn">--:--</div>
+                            </div>
+                            <div class="time-item">
+                                <label>Time Out</label>
+                                <div class="time-value" id="morningOut">--:--</div>
+                            </div>
+                        </div>
+                        <div class="duration">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span id="morningDuration">0h 0m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-card afternoon-card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Afternoon Shift</h3>
+                    </div>
+                    <div class="time-entry">
+                        <div class="time-pair">
+                            <div class="time-item">
+                                <label>Time In</label>
+                                <div class="time-value" id="afternoonIn">--:--</div>
+                            </div>
+                            <div class="time-item">
+                                <label>Time Out</label>
+                                <div class="time-value" id="afternoonOut">--:--</div>
+                            </div>
+                        </div>
+                        <div class="duration">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span id="afternoonDuration">0h 0m</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-buttons">
+                <button class="action-btn primary-btn" id="clockInBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Clock In</span>
+                </button>
+                <button class="action-btn secondary-btn" id="clockOutBtn" disabled>
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Clock Out</span>
+                </button>
+                <button class="action-btn break-btn" id="breakBtn" disabled>
+                    <i class="fas fa-coffee"></i>
+                    <span>Break</span>
+                </button>
+                <button class="action-btn manual-btn" id="manualEntryBtn">
+                    <i class="fas fa-edit"></i>
+                    <span>Manual Entry</span>
+                </button>
+            </section>
+
+            <!-- Today's Summary -->
+            <section class="summary-section">
+                <div class="summary-card">
+                    <h3>Total Hours Summary</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Total Hours (All Time)</div>
+                            <div class="stat-value" id="totalHours">0h 0m</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Today's Status</div>
+                            <div class="stat-value" id="todayStatus">No Activity</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <div class="history-header">
+                    <h3>Recent Activity</h3>
+                    <div class="history-controls">
+                        <button class="filter-btn" id="filterManualBtn">
+                            <i class="fas fa-filter"></i>
+                            <span id="filterText">Show Manual Only</span>
+                        </button>
+                        <button class="view-all-btn" id="viewAllBtn">
+                            <i class="fas fa-list"></i>
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be added dynamically -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-page="history">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal for View All History -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete History</h2>
+                <div class="modal-controls">
+                    <button class="filter-btn modal-filter-btn" id="modalFilterManualBtn">
+                        <i class="fas fa-filter"></i>
+                        <span id="modalFilterText">Show Manual Only</span>
+                    </button>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="history-full-list" id="historyFullList">
+                    <!-- Full history will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="logout-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <h2>Confirm Logout</h2>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout, <span id="logoutUserName">User</span>?</p>
+                <p class="logout-subtitle">All your time tracking data will be saved.</p>
+                
+                <div class="logout-buttons">
+                    <button class="cancel-btn" id="cancelLogout">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel</span>
+                    </button>
+                    <button class="confirm-btn" id="confirmLogout">
+                        <i class="fas fa-check"></i>
+                        <span class="btn-text">Yes, Logout</span>
+                        <div class="btn-loader" style="display: none;">
+                            <div class="loader"></div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Time Entry Modal -->
+    <div class="modal" id="manualEntryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="manual-entry-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h2>Manual Time Entry</h2>
+                <button class="close-btn" id="closeManualModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="manualEntryForm">
+                    <div class="form-group">
+                        <label for="manualDate">Date *</label>
+                        <input type="date" id="manualDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="manualShift">Shift *</label>
+                        <select id="manualShift" required>
+                            <option value="morning">Morning Shift</option>
+                            <option value="afternoon">Afternoon Shift</option>
+                        </select>
+                    </div>
+                    
+                    <div class="time-inputs">
+                        <div class="form-group">
+                            <label for="manualTimeIn">Time In *</label>
+                            <input type="text" id="manualTimeIn" placeholder="08:00" pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]" required>
+                            <small class="form-hint">Format: HH:MM (e.g., 08:00)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="manualTimeOut">Time Out *</label>
+                            <input type="text" id="manualTimeOut" placeholder="17:00" pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]" required>
+                            <small class="form-hint">Format: HH:MM (e.g., 17:00)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="manualNotes">Notes (Optional)</label>
+                        <textarea id="manualNotes" rows="3" placeholder="Add any notes about this entry..."></textarea>
+                    </div>
+                    
+                    <div class="manual-entry-buttons">
+                        <button type="button" class="cancel-btn" id="cancelManualEntry">
+                            <i class="fas fa-times"></i>
+                            <span>Cancel</span>
+                        </button>
+                        <button type="submit" class="confirm-btn" id="saveManualEntry">
+                            <i class="fas fa-save"></i>
+                            <span class="btn-text">Save Entry</span>
+                            <div class="btn-loader" style="display: none;">
+                                <div class="loader"></div>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
